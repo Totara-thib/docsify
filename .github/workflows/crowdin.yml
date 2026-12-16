@@ -3,16 +3,13 @@ name: Crowdin Action
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'docs/**.md'
-    branches: [develop, main]
+    branches: [develop, main, tmp-ci-run]
 
 permissions:
   contents: read
 
 jobs:
   crowdin:
-    if: github.repository == 'docsifyjs/docsify'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -21,6 +18,7 @@ jobs:
           persist-credentials: false
 
       - name: Crowdin push
+        if: false
         uses: crowdin/github-action@v3.6.1
         with:
           upload_sources: true
